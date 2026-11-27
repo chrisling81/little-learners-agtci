@@ -1,0 +1,12 @@
+# Little Learners Games
+
+Free, friendly learning games for young children, playable in any modern browser (best in Safari on iPad/iPhone or Chrome).
+
+| Game | Age | Looks |
+|---|---|---|
+| **Phonics** (`/phonics/`) | Ages 4–5 (Reception) | Unicorns & Rainbows (`?theme=unicorn`) or Cars & Dinos (`?theme=dino`) |
+| **Maths Racers** (`/maths-racers/`) | Ages 6–7 (Year 2) | Cars & Dinos (`?theme=dino`) or Unicorns & Rainbows (`?theme=unicorn`) |
+
+**Privacy:** everything runs in the browser. Progress, player names and any voice recordings are stored only on the device (browser storage) and are never uploaded. No ads, no analytics, no tracking, no accounts.
+
+Each game is a single self-contained `index.html`. Tip: “Add to Home Screen” for full-screen play.
