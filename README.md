@@ -6,6 +6,7 @@ Free, friendly learning games for young children, playable in any modern browser
 |---|---|---|
 | **Phonics** (`/phonics/`) | Ages 4–5 (Reception) | Unicorns & Rainbows (`?theme=unicorn`) or Cars & Dinos (`?theme=dino`) |
 | **Maths Racers** (`/maths-racers/`) | Ages 6–7 (Year 2) | Cars & Dinos (`?theme=dino`) or Unicorns & Rainbows (`?theme=unicorn`) |
+| **Prime Velocity** (`/prime-velocity/`) | Ages 9–10 (Year 5) | Retro grand-prix kart racer, works upright or sideways |
 
 **Privacy:** everything runs in the browser. Progress, player names and any voice recordings are stored only on the device (browser storage) and are never uploaded. No ads, no analytics, no tracking, no accounts.
 
