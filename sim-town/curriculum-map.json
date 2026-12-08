@@ -1,0 +1,32 @@
+{
+ "game": "Pennyford: Mayor's Money Town",
+ "path": "sim-town/",
+ "year": "Year 4 (ages 8-9), with an Easier level (strong Year 3) and a Challenge level (Year 5)",
+ "source": "National Curriculum in England: mathematics programmes of study, Year 4 (DfE 2013)",
+ "levels": {
+  "e": "Easier: numbers to 999, tables to 10 x 10, rounding to 10 and 100, money to £20",
+  "y4": "Year 4: numbers to 9,999, tables to 12 x 12, 3-digit x 1-digit, rounding to 10/100/1000, negative balances",
+  "c": "Challenge: numbers to 99,999, 4-digit x 1-digit, rounding to 10,000 (Year 5 stretch)"
+ },
+ "skills": [
+  {"id": "addsub", "name": "Adding and taking away", "nc": ["Y4 Number - addition and subtraction: add and subtract numbers with up to 4 digits using the formal written methods of columnar addition and subtraction where appropriate", "Y4: solve addition and subtraction two-step problems in contexts"], "generators": ["plan_total", "plan_change"], "in_game": ["Planning meeting: add up the builder's quote / budget left", "Storm repair bill", "Cost preview while dragging (n tiles x price = total)"]},
+  {"id": "times", "name": "Times tables to 12 x 12", "nc": ["Y4 Number - multiplication and division: recall multiplication and division facts for multiplication tables up to 12 x 12"], "generators": ["times_tax"], "in_game": ["Monthly report check", "Budget lines e.g. 14 roads x £2"]},
+  {"id": "multiply", "name": "Multiplying by 1 digit", "nc": ["Y4: multiply two-digit and three-digit numbers by a one-digit number using formal written layout", "Y4: solve problems involving multiplying and adding"], "generators": ["multi_cost", "tickets"], "in_game": ["Planning meeting (n items x price)", "Festival tickets", "Snow gritting bill"]},
+  {"id": "money", "name": "Pounds and pence", "nc": ["Y4 Measurement: estimate, compare and calculate different measures, including money in pounds and pence", "Y4 Fractions (including decimals): round decimals with one decimal place; solve simple measure and money problems involving decimals to two decimal places"], "generators": ["pence_add", "pence_change"], "in_game": ["Heatwave cafe event", "Academy"]},
+  {"id": "rounding", "name": "Rounding and estimating", "nc": ["Y4 Number and place value: round any number to the nearest 10, 100 or 1000", "Y4: estimate and use inverse operations to check answers to a calculation"], "generators": ["round_n", "round_est"], "in_game": ["Planning meeting estimate", "County grant headline event"]},
+  {"id": "negative", "name": "Negative numbers (debt)", "nc": ["Y4 Number and place value: count backwards through zero to include negative numbers"], "generators": ["new_balance", "profit (loss = negative profit)"], "in_game": ["Bank balance below £0 shown as −£ (in the red)", "Out of the Red scenario", "Monthly report check"]},
+  {"id": "charts", "name": "Bar charts and line graphs", "nc": ["Y4 Statistics: interpret and present discrete and continuous data using appropriate graphical methods, including bar charts and time graphs", "Y4 Statistics: solve comparison, sum and difference problems using information presented in bar charts, pictograms, tables and other graphs"], "generators": ["chart_bar (uses the town's real income history when available)", "chart_line"], "in_game": ["Budget screen and monthly report charts", "Monthly report check"]},
+  {"id": "inverse", "name": "Checking with the inverse", "nc": ["Y4: estimate and use inverse operations to check answers to a calculation"], "generators": ["inverse"], "in_game": ["Planning meeting", "Every worked subtraction ends with an addition check"]},
+  {"id": "profit", "name": "Profit and loss", "nc": ["Y4: solve addition and subtraction two-step problems in contexts, deciding which operations and methods to use and why"], "generators": ["profit (real report numbers)", "afford (real balance and cost)"], "in_game": ["End-of-month report: income − costs = profit", "Can we afford it?"]},
+  {"id": "saving", "name": "Saving up", "nc": ["Y4: solve problems involving multiplying and adding", "Y4: recall multiplication and division facts"], "generators": ["saving_total", "saving_months"], "in_game": ["A Pool for Pennyford (save £5,000)", "Bank loans: total repaid ÷ 10 months", "Monthly report check"]},
+  {"id": "quotes", "name": "Comparing quotes", "nc": ["Y4: solve problems involving multiplying and adding", "Y4: add and subtract with formal written methods"], "generators": ["quotes"], "in_game": ["Planning meeting", "Power station breakdown event"]}
+ ],
+ "where_maths_happens": {
+  "planning_meeting": "Before any build of £500 or more (grown-ups can switch off). Right answer = 10% discount; wrong = worked explanation, full price.",
+  "monthly_report": "Every month (or every other month / off). Real income/cost/balance numbers. Right answer = +5% happiness for 2 months.",
+  "events": "Storm bill, festival tickets and profit, power-station quotes, heatwave cafe (pence), snow gritting (multiply), county grant (rounding). Right answers give discounts or bonuses; nothing harsh on a wrong answer.",
+  "academy": "Mayor's Academy: 11 skills, short slides read aloud, then 5 practice questions with stars.",
+  "everywhere": "Live cost preview (n x £price = total, 'we need £x more'), budget tables (people x £3 council tax, roads x £2 upkeep), loan maths (10% interest, ÷ 10 months), negative bank balance."
+ },
+ "verification": "harness/check-maths.cjs evaluates an independent expression for every generated question (1,500 per generator per level, 81,000 total) and checks MCQ labels, ranges and worked explanations."
+}
