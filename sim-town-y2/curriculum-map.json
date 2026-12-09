@@ -1,0 +1,187 @@
+{
+ "game": "Pennyford Junior: Little Mayor",
+ "path": "sim-town-y2/",
+ "sibling": "sim-town/ (Pennyford: Mayor's Money Town, Year 4)",
+ "year": "Year 2 (ages 6-7), with an Easier level (Year 1 / start of Year 2) and a Challenge level (two-step, ready for Year 3)",
+ "source": "National Curriculum in England: mathematics programmes of study, Year 2 (DfE 2013)",
+ "levels": {
+  "e": "Easier: amounts to 20 (£ or p), coins 1p-10p and £1-£10, 2 and 10 times tables, halves, tally charts and pictograms with a key of 1 or 2",
+  "y2": "Year 2: amounts to 100, all coins and notes to £50, change from 50p, £1, £10, £20 and £50, 2, 5 and 10 times tables and sharing, halves and quarters, tally charts, pictograms (key 2, 5 or 10) and block charts",
+  "c": "Challenge: amounts to 200, two-step problems, make an amount with an exact number of coins, £1 = 100p and £2 = 200p, thirds and three quarters, 3 and 4 times tables (Year 3 stretch), half symbols in pictograms"
+ },
+ "skills": [
+  {
+   "id": "symbols",
+   "name": "£ and p",
+   "nc": [
+    "Y2 Measurement: recognise and use symbols for pounds (£) and pence (p); combine amounts to make a particular value"
+   ],
+   "generators": [
+    "sym_write (write it, sensible price, £1 = 100p at Challenge)"
+   ],
+   "in_game": [
+    "All prices shown with £ or p",
+    "Monthly check",
+    "Academy"
+   ]
+  },
+  {
+   "id": "coins",
+   "name": "Making amounts",
+   "nc": [
+    "Y2 Measurement: recognise and use symbols for pounds (£) and pence (p); combine amounts to make a particular value",
+    "Y2 Measurement: find different combinations of coins that equal the same amounts of money"
+   ],
+   "generators": [
+    "coins_make (drag/tap coins and notes into a tray; exact coin count at Challenge)",
+    "coins_ways (make the same amount a different way to Olive)",
+    "coins_count"
+   ],
+   "in_game": [
+    "Builder's visit: pay the builder the exact price with coins and notes",
+    "Fountain money event",
+    "Money box shows the bank balance as coins and notes"
+   ]
+  },
+  {
+   "id": "addsub",
+   "name": "Adding and taking away",
+   "nc": [
+    "Y2 Number - addition and subtraction: add and subtract numbers using concrete objects, pictorial representations, and mentally, including a two-digit number and ones, a two-digit number and tens, two two-digit numbers",
+    "Y2: show that addition can be done in any order and subtraction cannot; recognise and use the inverse relationship to check calculations"
+   ],
+   "generators": [
+    "add_money",
+    "sub_money"
+   ],
+   "in_game": [
+    "Builder's bill (two parts)",
+    "Live cost preview while dragging: 8 × £2 = £16",
+    "Sunny day event"
+   ],
+   "visuals": "number line with tens-then-ones jumps; every take-away ends with an adding check"
+  },
+  {
+   "id": "change",
+   "name": "Giving change",
+   "nc": [
+    "Y2 Measurement: solve simple problems in a practical context involving addition and subtraction of money of the same unit, including giving change"
+   ],
+   "generators": [
+    "change (count on from the price)"
+   ],
+   "in_game": [
+    "Builder's visit: pay with a £50 or £100 note",
+    "Monthly check",
+    "Academy"
+   ]
+  },
+  {
+   "id": "compare",
+   "name": "Bigger or smaller? < > =",
+   "nc": [
+    "Y2 Number and place value: compare and order numbers from 0 up to 100; use <, > and = signs",
+    "Y2 Measurement: compare and order ... and record the results using >, < and ="
+   ],
+   "generators": [
+    "compare (incl. 90p < £1 at Year 2)",
+    "afford (real bank balance vs real price)"
+   ],
+   "in_game": [
+    "Can we afford it?",
+    "Money box: 'We need £x more' with < >",
+    "Fun fair: tickets > costs?"
+   ]
+  },
+  {
+   "id": "times",
+   "name": "2, 5 and 10 times tables",
+   "nc": [
+    "Y2 Number - multiplication and division: recall and use multiplication and division facts for the 2, 5 and 10 multiplication tables, including recognising odd and even numbers",
+    "Y2: solve problems involving multiplication and division, using materials, arrays, repeated addition, mental methods"
+   ],
+   "generators": [
+    "times_rent (uses the town's real rent rows: e.g. 6 houses × £5)",
+    "share"
+   ],
+   "in_game": [
+    "Rent: small homes £2, houses £5, flats £10",
+    "Tickets: pool £2, dino park £5, go-karts £10",
+    "Storm roofs × £5",
+    "Baby dino and race day events",
+    "Cost preview n × £price"
+   ]
+  },
+  {
+   "id": "halves",
+   "name": "Halves and quarters",
+   "nc": [
+    "Y2 Number - fractions: recognise, find, name and write fractions 1/3, 1/4, 2/4 and 3/4 of a length, shape, set of objects or quantity",
+    "Y2: write simple fractions, for example 1/2 of 6 = 3"
+   ],
+   "generators": [
+    "halves (half price sale, quarter, third and three quarters at Challenge)"
+   ],
+   "in_game": [
+    "Monthly check",
+    "Academy"
+   ]
+  },
+  {
+   "id": "charts",
+   "name": "Tally charts, pictograms and block charts",
+   "nc": [
+    "Y2 Statistics: interpret and construct simple pictograms, tally charts, block diagrams and simple tables",
+    "Y2 Statistics: ask and answer simple questions by counting the number of objects in each category and sorting the categories by quantity",
+    "Y2 Statistics: ask and answer questions about totalling and comparing categorical data"
+   ],
+   "generators": [
+    "tally",
+    "pictogram (key 1, 2, 5 or 10; half symbols at Challenge)",
+    "bar (block chart; uses the town's real money-in history when small enough)"
+   ],
+   "in_game": [
+    "Money in & out block chart",
+    "Monthly check"
+   ]
+  },
+  {
+   "id": "moneyin",
+   "name": "Money in, money out",
+   "nc": [
+    "Y2 Number - addition and subtraction: solve problems with addition and subtraction using concrete objects and pictorial representations, including those involving numbers, quantities and measures"
+   ],
+   "generators": [
+    "moneyin (real monthly money in / money out)"
+   ],
+   "in_game": [
+    "End-of-month report: money in − money out",
+    "Money in & out screen"
+   ]
+  },
+  {
+   "id": "twostep",
+   "name": "Two-step puzzles",
+   "nc": [
+    "Y2: solve problems with addition and subtraction ... applying their increasing knowledge of mental and written methods",
+    "Y2: solve problems involving multiplication ... (two-step at Challenge level, Year 3 stretch)"
+   ],
+   "generators": [
+    "twostep (buy two things and get change; n homes × £t + shop rent; start + rent − spend)"
+   ],
+   "in_game": [
+    "Monthly check",
+    "Academy"
+   ]
+  }
+ ],
+ "where_maths_happens": {
+  "builders_visit": "Before any build costing £30 or more (grown-ups can switch off): pay the builder with coins and notes, add the bill, give change, compare or 'can we afford it?'. Right answer = £5 off (£10 off for £70+). Wrong = friendly visual explanation, full price, build anyway.",
+  "monthly_report": "Every month (or every other month / off): the town's real money in and money out, then one question (often using the real numbers). Right = +5% happy for 2 months. Nothing is lost for a wrong answer.",
+  "events": "Storm roofs (times), fun fair tickets (times, then compare with costs), sunny day (adding), fountain money (counting coins), baby dino (× £5), race day (× £10). Money never goes below £0.",
+  "unlocks": "New buildings unlock as the town grows (shops after 4 homes, park at 10 people ... race track at 100).",
+  "academy": "Mayor's Academy: 10 short Year 2 lessons with coins, number lines and charts, read aloud, then 5 practice questions with stars.",
+  "scenarios": "My First Town (tutorial), Save for a Playground (£50), Build a Dino Park (£60), Race Day (race track + car showroom), Fun Fair Town, Free Build."
+ },
+ "verification": "harness/check-maths.cjs: 2,000 questions per generator per level (102,000 total). Checks an independent expression for each answer, MCQ labels and signs, coin questions solvable and wrong coins rejected, number sizes within the level, explanations contain the answer, no undefined/NaN."
+}
