@@ -13,6 +13,7 @@
   var ss = null; try { ss = W.speechSynthesis || null; } catch (e) { ss = null; }
   var oSpeak = ss && ss.speak ? ss.speak.bind(ss) : null, oCancel = ss && ss.cancel ? ss.cancel.bind(ss) : null;
   var q = [], busy = false, gen = 0, natBusy = false;
+  var gS = null; try { gS = ss ? Object.getOwnPropertyDescriptor(Object.getPrototypeOf(ss), "speaking") : null; } catch (e) { gS = null; }
   function fire(u, type) { try { var e; try { e = new SpeechSynthesisEvent(type, { utterance: u }); } catch (x) { e = new Event(type); } u.dispatchEvent(e); } catch (x) { /* */ } }
   function prep(t) {
     t = String(t || "");
@@ -30,8 +31,13 @@
     try { oSpeak(v); } catch (e) { f(); }
     setTimeout(function () { if (!fin && ss && !ss.speaking && !ss.pending) f(); }, 15000 + String(v.text).length * 120);
   }
+  var t0 = Date.now();
+  function primaryReady() { var p = (cfg.packs || [])[0]; return !p || L.log.packs.indexOf(p) >= 0 || Date.now() - t0 > 6000; }
+  var waitT = 0;
   function next() {
-    if (busy) return; var u = q.shift(); if (!u) return;
+    if (busy) return; if (!q.length) return;
+    if (natOn && !primaryReady()) { if (!waitT) waitT = setTimeout(function () { waitT = 0; next(); }, 150); return; }
+    var u = q.shift(); if (!u) return;
     busy = true; var my = gen, t = prep(u.text);
     LOG.texts.push(String(u.text).slice(0, 80)); if (LOG.texts.length > 40) LOG.texts.shift();
     var done = function () { if (my !== gen) return; busy = false; fire(u, "end"); next(); };
@@ -47,14 +53,15 @@
       natBusy = true; L.duck(true); LOG.native++;
       if (!oSpeak) { fire(u, "end"); return; }
       try { oSpeak(u); } catch (e) { f(); }
+      setTimeout(function () { if (!fin && ss && !(gS && gS.get && gS.get.call(ss))) f(); }, 15000 + String(u.text).length * 120);
     }
   }
   if (ss && oSpeak) {
     try {
       ss.speak = function (u) { if (!u) return; q.push(u); next(); };
-      ss.cancel = function () { gen++; q = []; busy = false; natBusy = false; try { L.stop(); } catch (e) { /* */ } try { oCancel(); } catch (e) { /* */ } };
+      ss.cancel = function () { gen++; q = []; busy = false; if (waitT) { clearTimeout(waitT); waitT = 0; } natBusy = false; try { L.stop(); } catch (e) { /* */ } try { oCancel(); } catch (e) { /* */ } };
       var desc = function (orig) { return { configurable: true, get: function () { return busy || L.speaking() || natBusy || !!(orig && orig()); } }; };
-      var proto = Object.getPrototypeOf(ss), gS = Object.getOwnPropertyDescriptor(proto, "speaking"), gP = Object.getOwnPropertyDescriptor(proto, "pending");
+      var proto = Object.getPrototypeOf(ss), gP = Object.getOwnPropertyDescriptor(proto, "pending");
       Object.defineProperty(ss, "speaking", desc(gS && gS.get ? function () { return gS.get.call(ss); } : null));
       Object.defineProperty(ss, "pending", { configurable: true, get: function () { return q.length > 0 || !!(gP && gP.get && gP.get.call(ss)); } });
     } catch (e) { /* */ }
@@ -101,12 +108,13 @@
   }
   function scan() {
     var sels = document.querySelectorAll("select");
-    for (var i = 0; i < sels.length; i++) {
+    var hasHost = !!(cfg.toggleHost && document.querySelector(cfg.toggleHost));
+    for (var i = 0; i < sels.length && !hasHost; i++) {
       var s = sels[i]; if (!isVoiceSelect(s)) continue;
-      var host = s.parentElement; if (cfg.toggleHost && host && host.querySelector(cfg.toggleHost)) continue; if (!host || host.querySelector(".llb-nat") || (host.parentElement && host.parentElement.querySelector(".llb-nat"))) continue;
-      var t = mkToggle(); host.insertBefore(t, s);
+      var host = s.parentElement, before = s; if (host && host.tagName === "LABEL") { before = host; host = host.parentElement; } if (!host || host.querySelector(".llb-nat") || (host.parentElement && host.parentElement.querySelector(".llb-nat"))) continue;
+      var t = mkToggle(); host.insertBefore(t, before);
       var note = document.createElement("div"); note.className = "llb-note"; note.textContent = "Device voice (used when the natural voice is off or a line has no recording):"; note.style.cssText = "font-size:0.85em;opacity:.8;margin:2px 0";
-      host.insertBefore(note, s);
+      host.insertBefore(note, before);
     }
     if (cfg.toggleHost) { var hs = document.querySelectorAll(cfg.toggleHost); for (var j = 0; j < hs.length; j++) { var pe = hs[j].parentElement || hs[j]; if (!pe.querySelector(".llb-nat")) hs[j].appendChild(mkToggle()); } }
   }
