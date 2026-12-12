@@ -199,6 +199,9 @@ table.tbl{width:100%;border-collapse:separate;border-spacing:0 6px;font-weight:9
 <div id="q" hidden></div>
 <div id="screens"></div>
 <div id="modal" hidden></div>
+<script src="../audio-shared/llaudio.js"></script>
+<script src="../audio-shared/lla-bridge.js"></script>
+<script>window.LLB&&LLB.init({game:"mr",packs:["mr-voice"],sharedPacks:["nums-libby"],music:{map:{menu:"mr-menu",race:"mr-race"},auto:"menu"},settings:{key:"mr-v1",path:"settings",on:"music",also:"sfx",vol:"vol"},toggleHost:".llb-host"});</script>
 <script src="assets.js" async></script>
 <script>(function(){
 /* Micro Racers — core: storage, helpers, audio, speech */
@@ -1306,8 +1309,8 @@ UI.grown = () => { const s = MR.save.settings; SP.load();
     <div class="panel grp"><b>Topics in races</b><div class="row" style="justify-content:flex-start">${MR.TOPICS.map(t => `<button class="chip" data-top="${t.id}" aria-pressed="${!!s.topics[t.id]}">${t.icon} ${t.short}</button>`).join('')}</div></div>
     <div class="panel grp"><b>Race settings</b><div class="row" style="justify-content:flex-start"><span class="small">Questions per lap:</span>${[1, 2].map(n => `<button class="chip" data-gpl="${n}" aria-pressed="${s.gatesPerLap === n}">${n}</button>`).join('')}</div>
       <div class="row" style="justify-content:flex-start"><span class="small">Race length:</span>${[['short', 'Short'], ['normal', 'Normal'], ['long', 'Long']].map(r => `<button class="chip" data-len="${r[0]}" aria-pressed="${s.raceLen === r[0]}">${r[1]}</button>`).join('')}</div>
-      <div class="row" style="justify-content:flex-start"><button class="chip" data-tog="autoGas" aria-pressed="${s.autoGas}">🚗 Car drives itself forward</button><button class="chip" data-tog="sfx" aria-pressed="${s.sfx}">🔊 Sound effects</button><button class="chip" data-tog="speak" aria-pressed="${s.speak}">🗣️ Read questions aloud</button></div></div>
-    <div class="panel grp"><b>Voice (British English first)</b>${voices ? `<select id="voice"><option value="">Automatic (en-GB)</option>${voices}</select>` : '<p class="small">No voices found on this device yet. They may appear after a moment, or after you turn up the volume.</p>'}<div class="row" style="justify-content:flex-start"><button class="chip" data-test>▶ Test voice</button></div></div>
+      <div class="row" style="justify-content:flex-start"><button class="chip" data-tog="autoGas" aria-pressed="${s.autoGas}">🚗 Car drives itself forward</button><button class="chip" data-tog="sfx" aria-pressed="${s.sfx}">🔊 Sound effects</button><button class="chip" data-tog="music" aria-pressed="${s.music}">🎵 Music</button><button class="chip" data-tog="speak" aria-pressed="${s.speak}">🗣️ Read questions aloud</button></div></div>
+    <div class="panel grp"><b>Voice (British English first)</b><div class="llb-host"></div>${voices ? `<select id="voice"><option value="">Automatic (en-GB)</option>${voices}</select>` : '<p class="small">No voices found on this device yet. They may appear after a moment, or after you turn up the volume.</p>'}<div class="row" style="justify-content:flex-start"><button class="chip" data-test>▶ Test voice</button></div></div>
     <div class="panel grp"><b>Progress</b><p class="small">${MR.save.profiles.map(p => `${esc(p.name)}: ${MR.totalStars(p)} stars, ${MR.TOPICS.filter(t => p.learned[t.id]).length}/8 lessons. ${Object.entries(p.stats).map(([k, v]) => `${MR.TOPICS.find(t => t.id === k).short} ${v[0]}/${v[1]}`).join(' · ')}`).join('<br>')}</p><div class="row" style="justify-content:flex-start"><button class="chip" data-reset>🗑️ Reset all progress</button></div></div>
     <div class="panel grp"><b>About</b><p>Micro Racers covers the Year 2 National Curriculum for maths: number bonds to 20 and related facts to 100, adding and subtracting 2-digit numbers, the 2, 5 and 10 times tables with division facts and odd and even numbers, place value (tens and ones, &lt; &gt; =), fractions (½, ¼, ⅓, ²⁄₄, ¾), money (£ and p, change) and telling the time to 5 minutes.</p>
     <p>A wrong answer never costs anything: it shows the right answer and a quick tip. Answer buttons wait 1 second before they work, so nobody wins by tapping wildly. Every question is followed by a 3-2-1-GO restart.</p>
@@ -1323,6 +1326,11 @@ UI.grown = () => { const s = MR.save.settings; SP.load();
   on(sec, '[data-test]', () => SP.say('Five times three is fifteen. Turbo boost!', true));
   on(sec, '[data-reset]', () => UI.modal('<h3>Reset everything?</h3><p>This clears names, stars, unlocked cars and lessons on this device.</p><div class="row"><button data-y style="background:#ffa8a8">Yes, reset</button><button data-n>No</button></div>', m => { on(m, '[data-y]', () => { const keep = MR.save.settings; Object.assign(MR.save, DEFAULT_SAVE()); MR.save.settings = keep; MR.persist(); UI.closeModal(); UI.title(); }); on(m, '[data-n]', UI.closeModal); }));
 };
+
+/* ---------- shared natural voice + music (audio-shared/lla-bridge.js) ---------- */
+if (window.LLB) { const _show = UI.show; UI.show = (h, c) => { const r = _show(h, c); LLB.music('menu'); return r; };
+  const _gs2 = G.start; G.start = (o) => { _gs2(o); LLB.music('race'); };
+  const _ps = MR.persist; MR.persist = () => { _ps(); const s = MR.save.settings; LLB.settings({ musicOn: s.music !== false && s.sfx !== false, musicVol: s.vol }); }; }
 
 /* ---------- boot ---------- */
 UI.boot = () => { G.init(); document.body.classList.toggle('touch', isTouch()); scr().innerHTML = '<div class="loader">🏎️ Loading Micro Racers…</div>';
