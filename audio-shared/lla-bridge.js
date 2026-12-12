@@ -111,7 +111,7 @@
     var hasHost = !!(cfg.toggleHost && document.querySelector(cfg.toggleHost));
     for (var i = 0; i < sels.length && !hasHost; i++) {
       var s = sels[i]; if (!isVoiceSelect(s)) continue;
-      var host = s.parentElement, before = s; if (host && host.tagName === "LABEL") { before = host; host = host.parentElement; } if (!host || host.querySelector(".llb-nat") || (host.parentElement && host.parentElement.querySelector(".llb-nat"))) continue;
+      var host = s.parentElement, before = s; if (host && host.tagName === "LABEL") { before = host; host = host.parentElement; } try { for (var up = 0; up < 3 && host && host.parentElement; up++) { var cs = getComputedStyle(host); if (cs.display.indexOf("flex") >= 0 && cs.flexDirection.indexOf("row") === 0) { before = host; host = host.parentElement; } else break; } } catch (e) { /* */ } if (!host || host.querySelector(".llb-nat") || (host.parentElement && host.parentElement.querySelector(".llb-nat"))) continue;
       var t = mkToggle(); host.insertBefore(t, before);
       var note = document.createElement("div"); note.className = "llb-note"; note.textContent = "Device voice (used when the natural voice is off or a line has no recording):"; note.style.cssText = "font-size:0.85em;opacity:.8;margin:2px 0";
       host.insertBefore(note, before);
