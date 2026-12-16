@@ -76,6 +76,15 @@ h1{margin:0;font-size:clamp(24px,min(6vw,6.4vh),52px);font-weight:900;line-heigh
 .sj .btn{background:linear-gradient(135deg,#9BE15D,#3FBF5F)}
 .soon{background:repeating-linear-gradient(45deg,#FFFDF5,#FFFDF5 14px,#FFF6D8 14px,#FFF6D8 28px);border-style:dashed;box-shadow:none;justify-content:center;color:#5b4f73}
 .soon h4{font-size:18px}
+.fun{display:flex;justify-content:center}
+.rvr{display:flex;flex-direction:column;gap:6px;width:100%;max-width:900px;text-decoration:none;color:#eceef1;background:radial-gradient(circle at 88% 0,#3d0f0c 0,transparent 55%),linear-gradient(160deg,#1c1e22,#0b0c0e);border:3px solid #24163a;border-radius:28px;box-shadow:0 6px 0 rgba(36,22,58,.85);padding:clamp(14px,2.4vh,22px) clamp(16px,3vw,28px);text-align:left}
+.rvr:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(36,22,58,.85)}
+.rvr-tag{font-weight:900;font-size:12px;letter-spacing:.22em;color:#ff5a4d}
+.rvr h2{margin:0;font-size:clamp(22px,min(4.4vw,4.4vh),38px);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.01em}
+.rvr h2::before{content:"";display:inline-block;width:6px;height:.85em;background:#e10600;margin-right:10px;vertical-align:-.06em}
+.rvr p{margin:0;color:#b9bec6;font-weight:600;font-size:clamp(12px,1.9vh,16px);max-width:660px;line-height:1.35}
+.rvr-go{align-self:flex-start;margin-top:4px;background:#e10600;color:#fff;font-weight:900;font-size:16px;padding:8px 20px;border-radius:14px;min-height:40px;display:inline-flex;align-items:center}
+@media (max-height:480px) and (min-aspect-ratio:1/1){.rvr p{display:none}}
 footer{display:flex;justify-content:center;margin-top:auto}
 .grown{background:#fff;border:2px solid #cfc6e0;border-radius:16px;padding:8px 14px;font-size:clamp(11px,1.9vh,15px);color:#3d3355;font-weight:600;line-height:1.35;text-align:center;max-width:900px}
 @media (max-height:480px) and (min-aspect-ratio:1/1){.years{grid-template-columns:repeat(3,1fr)}.year{min-height:0;padding:8px}.year p{display:none}.sub{display:none}}
@@ -101,7 +110,7 @@ footer{display:flex;justify-content:center;margin-top:auto}
       <span class="em" aria-hidden="true">🏰</span>
       <h2>Year 2</h2>
       <span class="pill" style="background:#FFD23F">Ages 6–7</span>
-      <span class="count" data-testid="count-year-2">9 games · English, Maths & fun</span>
+      <span class="count" data-testid="count-year-2">8 games · English & Maths</span>
       <p>Times tables, spelling, grammar and reading.</p>
     </a>
     <a class="year" data-testid="year-year-4" href="year-4/" draggable="false">
@@ -119,6 +128,14 @@ footer{display:flex;justify-content:center;margin-top:auto}
       <p>Fractions, decimals, primes and more.</p>
     </a>
   </main>
+  <section class="fun" data-testid="fun-section" aria-label="Just for fun">
+    <a class="rvr" data-testid="rvr-card" href="random-vehicle-racing/" draggable="false">
+      <span class="rvr-tag">JUST FOR FUN · RACING GAME</span>
+      <h2>Random Vehicle Racing</h2>
+      <p>Spin for one of 105 vehicles, keep it or re-roll once, then race head-to-head or against the CPU over six 3D courses. Split-screen, game controllers and TV mode.</p>
+      <span class="rvr-go">Play ▸</span>
+    </a>
+  </section>
   <footer>
     <div class="grown" data-testid="grownups"><b>For grown-ups:</b> progress, names and any voice recordings stay on this device only. Nothing is uploaded. No ads, no tracking, no sign-up. Tip: use “Add to Home Screen” for full-screen play, and so Safari keeps saved progress.</div>
   </footer>
