@@ -1,0 +1,70 @@
+3D models used by Random Vehicle Racing
+
+All models are CC0 1.0 (public domain dedication). No attribution is required; they are credited here anyway.
+
+Source 1: tevy.dev (https://tevy.dev), licence CC0-1.0. Original GLB files (meshopt + KTX2 textures), stored as base64 text chunks.
+
+  Five-Door Hatchback (hatchback) - https://tevy.dev/models/hatchback - LOD1 v1 - CC0-1.0
+  Rally Car (rally-car) - https://tevy.dev/models/rally-car - LOD1 v1 - CC0-1.0
+  Family Sedan (family-sedan) - https://tevy.dev/models/family-sedan - LOD2 v1 - CC0-1.0
+  Police Patrol Car (police-car) - https://tevy.dev/models/police-car - LOD1 v1 - CC0-1.0
+  Family Estate Car (estate-car) - https://tevy.dev/models/estate-car - LOD1 v1 - CC0-1.0
+  Electric Grand Tourer (electric-gt) - https://tevy.dev/models/electric-gt - LOD2 v1 - CC0-1.0
+  Classic 1970s Coupe (classic-coupe) - https://tevy.dev/models/classic-coupe - LOD1 v1 - CC0-1.0
+  Mid-Engine Supercar (supercar) - https://tevy.dev/models/supercar - LOD2 v2 - CC0-1.0
+  Muscle Car (muscle-car) - https://tevy.dev/models/muscle-car - LOD1 v1 - CC0-1.0
+  City Taxi (city-taxi) - https://tevy.dev/models/city-taxi - LOD1 v1 - CC0-1.0
+  Yellow Taxi Cab (yellow-taxi) - https://tevy.dev/models/yellow-taxi - LOD1 v1 - CC0-1.0
+  Dune Buggy (dune-buggy) - https://tevy.dev/models/dune-buggy - LOD2 v1 - CC0-1.0
+  Quad Bike (quad-bike) - https://tevy.dev/models/quad-bike - LOD2 v1 - CC0-1.0
+  Mid-Size SUV (suv) - https://tevy.dev/models/suv - LOD1 v1 - CC0-1.0
+  Off-Road 4x4 (offroad-4x4) - https://tevy.dev/models/offroad-4x4 - LOD2 v1 - CC0-1.0
+  Military Utility Vehicle (military-utility-vehicle) - https://tevy.dev/models/military-utility-vehicle - LOD2 v1 - CC0-1.0
+  Crew-Cab Pickup (pickup-truck) - https://tevy.dev/models/pickup-truck - LOD1 v1 - CC0-1.0
+  High-Roof Delivery Van (delivery-van) - https://tevy.dev/models/delivery-van - LOD1 v1 - CC0-1.0
+  Family Minivan (family-minivan) - https://tevy.dev/models/family-minivan - LOD2 v1 - CC0-1.0
+  Kei Van (kei-van) - https://tevy.dev/models/kei-van - LOD1 v1 - CC0-1.0
+  Ambulance (ambulance) - https://tevy.dev/models/ambulance - LOD2 v1 - CC0-1.0
+  Low-Floor City Bus (city-bus) - https://tevy.dev/models/city-bus - LOD1 v1 - CC0-1.0
+  Open-Wheel Formula Car (formula-car) - https://tevy.dev/models/formula-car - LOD1 v1 - CC0-1.0
+  Golf Cart (golf-cart) - https://tevy.dev/models/golf-cart - LOD1 v1 - CC0-1.0
+  Non-step City Bus (non-step-city-bus) - https://tevy.dev/models/non-step-city-bus - LOD1 v1 - CC0-1.0
+  Cement Mixer Truck (cement-mixer-truck) - https://tevy.dev/models/cement-mixer-truck - LOD2 v1 - CC0-1.0
+  Garbage Truck (garbage-truck) - https://tevy.dev/models/garbage-truck - LOD2 v1 - CC0-1.0
+  Articulated Dump Truck (dump-truck) - https://tevy.dev/models/dump-truck - LOD2 v1 - CC0-1.0
+  Fire Engine (fire-engine) - https://tevy.dev/models/fire-engine - LOD1 v1 - CC0-1.0
+  Farm Tractor (farm-tractor) - https://tevy.dev/models/farm-tractor - LOD2 v1 - CC0-1.0
+  Tracked Excavator (excavator) - https://tevy.dev/models/excavator - LOD2 v1 - CC0-1.0
+  Forklift (forklift) - https://tevy.dev/models/forklift - LOD2 v1 - CC0-1.0
+  Scots Pine (scots-pine) - https://tevy.dev/models/scots-pine - LOD2 v1 - CC0-1.0
+  Norway Spruce (norway-spruce) - https://tevy.dev/models/norway-spruce - LOD2 v1 - CC0-1.0
+  Snowy Norway Spruce (snowy-spruce) - https://tevy.dev/models/snowy-spruce - LOD2 v1 - CC0-1.0
+  Grey Alder (grey-alder) - https://tevy.dev/models/grey-alder - LOD2 v1 - CC0-1.0
+  Aspen (aspen) - https://tevy.dev/models/aspen - LOD2 v1 - CC0-1.0
+  Giant Saguaro Cactus (saguaro-cactus-giant) - https://tevy.dev/models/saguaro-cactus-giant - LOD2 v1 - CC0-1.0
+  Granite Boulder (granite-boulder) - https://tevy.dev/models/granite-boulder - LOD2 v1 - CC0-1.0
+  Red Sandstone Hoodoo (red-sandstone-hoodoo) - https://tevy.dev/models/red-sandstone-hoodoo - LOD2 v1 - CC0-1.0
+
+Source 2: blender-vehicles by mcfletch (https://github.com/mcfletch/blender-vehicles), exported models CC0-1.0 (stated in the README and in each file's asset.copyright).
+  Built from the project's scripts with Blender 5.3, then reduced to the LOD2 level, turned to face +Z, wheel nodes renamed, morph targets removed and meshopt-compressed.
+
+  1960s two-seat open sports car (classic-roadster, from 'roadster66') - https://github.com/mcfletch/blender-vehicles/tree/main/cars - LOD2 - CC0-1.0
+  1968 four-door saloon (classic-saloon, from 'saloon68') - https://github.com/mcfletch/blender-vehicles/tree/main/cars - LOD2 - CC0-1.0
+  1950s two-tone hardtop coupe (classic-hardtop, from 'coupe50') - https://github.com/mcfletch/blender-vehicles/tree/main/cars - LOD2 - CC0-1.0
+
+Basis Universal transcoder (basis_transcoder.js/.wasm): Apache-2.0, from three.js.
+
+Adaptations made in the game (December 2026 polish), all from the CC0 models above:
+  - Single-seaters (ids 47-49) use formula-car, repainted per vehicle; golf buggy (102) uses golf-cart unchanged.
+  - Monster trucks (68-70): pickup-truck body raised on procedurally generated monster wheels and suspension.
+  - Double-deckers (83-84): city-bus with the window deck repeated above it (84 cut down to an open top).
+  - Box lorry (85): cement-mixer-truck with the drum and chute removed and a generated box body added.
+  - 6x6 trucks (98-99): offroad-4x4 / military-utility-vehicle lengthened with an extra rear axle.
+  - Three-wheelers: 100 uses the hatchback body and 101 the kei-van body, each with a single centred front wheel, body-colour spats over the unused front arches and a small nose fairing (December 2026 polish 2).
+  - Milk float (103): kei-van cab with the load area cut away and a generated open crate bed, canopy, crates and bottles added (polish 2).
+  - Double-decker (83): upper-deck door glass no longer duplicated over the doors (polish 2). Box lorry (85): generated rear doors added (polish 2).
+  - Karts (50-51) and ride-on mower (104) remain procedurally generated (no 3D model files).
+  - Alpine mountains are generated in code (no model files).
+  - Distant trees, cacti, hoodoos and boulders are billboard impostors rendered at runtime from the scenery models listed above.
+Reviewed but not used: Grab3D and Mint (CC0, but stylised/AI-generated toy-like look), Kenney and Quaternius (low-poly), Poly Haven (no suitable vehicles), Sketchfab (needs a login to download), Innerscene go-kart and ride-on mower (the download returned a placeholder file instead of the model, so not used).
+No manufacturer badges or logos are present on any used model (checked visually).
