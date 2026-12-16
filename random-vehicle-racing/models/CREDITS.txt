@@ -68,3 +68,8 @@ Adaptations made in the game (December 2026 polish), all from the CC0 models abo
   - Distant trees, cacti, hoodoos and boulders are billboard impostors rendered at runtime from the scenery models listed above.
 Reviewed but not used: Grab3D and Mint (CC0, but stylised/AI-generated toy-like look), Kenney and Quaternius (low-poly), Poly Haven (no suitable vehicles), Sketchfab (needs a login to download), Innerscene go-kart and ride-on mower (the download returned a placeholder file instead of the model, so not used).
 No manufacturer badges or logos are present on any used model (checked visually).
+Music (December 2026 polish 3)
+  - Seven original looping tracks composed for this game (menu plus one per course: forest, alpine, desert, stunt park, quarry, downhill),
+    arranged in code (music/rvr_music.py, music/songs-p3.json) and rendered with FluidSynth using the FluidR3_GM soundfont (MIT licence).
+    Files: music-rvr-menu3.js, music-rvr-forest.js, music-rvr-snow.js, music-rvr-dunes.js, music-rvr-park.js, music-rvr-monster.js, music-rvr-lanes.js.
+  - Track markings, edge posts, fences and hazard paint are generated in code (no image files).
