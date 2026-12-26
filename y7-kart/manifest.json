@@ -1,0 +1,9 @@
+{
+  "name": "Apex Kart — Year 7 Maths GP",
+  "short_name": "Apex Kart",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#0ea5e9"
+}
