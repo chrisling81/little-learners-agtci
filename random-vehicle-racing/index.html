@@ -168,6 +168,9 @@ h1,h2{font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-shadow:
 .modal h3{color:#fff;text-transform:uppercase;letter-spacing:.08em} .modal input[type=text],.modal input[type=number]{background:#1d2026;color:#fff;border:1px solid var(--line);border-radius:3px}
 .toast{background:rgba(10,11,13,.9);border:1px solid var(--line);border-radius:3px}
 #stage canvas.wheel{position:relative;inset:auto;flex:none}#stage canvas.wheel.small{display:none}
+.gameslink{pointer-events:auto;position:absolute;top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));display:inline-flex;align-items:center;gap:8px;padding:9px 16px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:3px;color:var(--txt);text-decoration:none;text-transform:uppercase;letter-spacing:.12em;font-weight:600;font-size:clamp(13px,calc(var(--u)*1.6),17px);backdrop-filter:blur(6px);z-index:5}
+.gameslink:hover{border-color:rgba(255,255,255,.35);border-left-color:var(--acc)} .gameslink:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.gameslink.inline{position:static;margin-top:2px}
 </style>
 <script src="../audio-shared/llaudio.js"></script>
 <script src="../audio-shared/lla-bridge.js"></script>
